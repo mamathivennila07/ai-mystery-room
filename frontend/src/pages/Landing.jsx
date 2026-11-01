@@ -1,0 +1,13 @@
+﻿import { Link } from 'react-router-dom';
+import { ArrowUpRight, Fingerprint, Search, Shield, Sparkles } from 'lucide-react';
+import { useAuth } from '../context/AuthContext.jsx';
+
+export default function Landing() {
+  const { user } = useAuth();
+  return <main className="landing">
+    <header className="topbar"><Link to="/" className="brand"><Fingerprint size={22} /> <span>CASEWORK</span></Link><nav><a href="#method">Method</a><a href="#ethos">Our approach</a>{user ? <Link className="nav-action" to="/dashboard">Open dashboard <ArrowUpRight size={15}/></Link> : <><Link to="/login">Sign in</Link><Link className="nav-action" to="/register">Start investigating <ArrowUpRight size={15}/></Link></>}</nav></header>
+    <section className="hero"><div className="hero-copy"><p className="eyebrow"><i/> AN INTERACTIVE MYSTERY EXPERIENCE</p><h1>Look closer.<br/><em>Find the truth.</em></h1><p className="hero-intro">Every detail is a lead. Every story holds a secret. Step into a fictional investigation built around the way you think.</p><Link className="primary-button" to={user ? '/dashboard' : '/register'}>Enter the case room <ArrowUpRight size={17}/></Link><p className="fiction-label"><Shield size={13}/> Entirely fictional. Made for curious minds.</p></div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="target"><Fingerprint size={115} strokeWidth={0.65}/></div><div className="evidence-tag tag-a"><span>CLUE 01</span><b>A missing hour</b><i>STATEMENT</i></div><div className="evidence-tag tag-b"><span>CLUE 04</span><b>Unsent message</b><i>DIGITAL</i></div><div className="evidence-tag tag-c"><span>CASE FILE</span><b>NO. 00841</b><i>OPEN</i></div><div className="red-string string-a"/><div className="red-string string-b"/></div></section>
+    <section className="method" id="method"><div><p className="eyebrow">THE INVESTIGATION</p><h2>Think like a detective.</h2></div><div className="steps"><article><span>01</span><Search/><h3>Start with a story</h3><p>Bring a premise. Choose a difficulty. A new fictional case takes shape around your idea.</p></article><article><span>02</span><Fingerprint/><h3>Examine the evidence</h3><p>Read statements, inspect digital traces and compare timelines. The details matter.</p></article><article><span>03</span><Sparkles/><h3>Reach your conclusion</h3><p>Choose the person you believe is responsible. Then see how the evidence fits together.</p></article></div></section>
+    <footer id="ethos"><span>CASEWORK / AI MYSTERY ROOM</span><span>ALL CHARACTERS AND EVIDENCE ARE FICTIONAL</span></footer>
+  </main>;
+}

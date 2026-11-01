@@ -1,0 +1,14 @@
+﻿import { Router } from 'express';
+import { generate, getOne, list, remove, result, submitAnswer } from '../controllers/investigationController.js';
+import { requireAuth } from '../middleware/authMiddleware.js';
+import notesRoutes from './notesRoutes.js';
+const router = Router();
+router.use(requireAuth);
+router.post('/generate', generate);
+router.get('/', list);
+router.post('/:id/submit', submitAnswer);
+router.get('/:id/result', result);
+router.use('/:id/notes', notesRoutes);
+router.get('/:id', getOne);
+router.delete('/:id', remove);
+export default router;

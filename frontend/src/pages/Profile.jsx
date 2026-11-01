@@ -1,0 +1,4 @@
+﻿import { Link } from 'react-router-dom';
+import { ArrowLeft, CircleUserRound, Fingerprint } from 'lucide-react';
+import { useAuth } from '../context/AuthContext.jsx';
+export default function Profile(){const{user}=useAuth();return <main className="workspace"><header className="workspace-nav"><Link to="/" className="brand"><Fingerprint size={21}/><span>CASEWORK</span></Link><Link to="/dashboard" className="back-link"><ArrowLeft size={15}/> Investigation desk</Link></header><section className="profile-card"><CircleUserRound size={34}/><p className="eyebrow">INVESTIGATOR PROFILE</p><h1>{user?.name}</h1><p>{user?.email}</p><p className="profile-fiction">Your profile and case history are private to your account.</p><Link className="primary-button" to="/dashboard">Return to case files</Link></section></main>}
