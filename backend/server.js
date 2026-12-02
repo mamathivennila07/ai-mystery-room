@@ -10,7 +10,10 @@ import investigationRoutes from './routes/investigationRoutes.js';
 const app = express();
 app.disable('x-powered-by');
 app.use(helmet());
-const allowedOrigins = String(process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((origin) => origin.trim()).filter(Boolean);
+const allowedOrigins = [...new Set([
+  ...String(process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((origin) => origin.trim()).filter(Boolean),
+  'https://mamathivennila07.github.io'
+])];
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: '32kb' }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false }));
