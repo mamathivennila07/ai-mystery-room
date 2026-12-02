@@ -1,0 +1,16 @@
+@media (max-width: 600px) {
+  .create-form {
+    padding-bottom: 76px;
+  }
+
+  .create-form .form-button {
+    position: fixed;
+    z-index: 20;
+    right: 6vw;
+    bottom: 12px;
+    left: 6vw;
+    width: auto;
+    margin-top: 0;
+    box-shadow: 0 6px 24px #0009;
+  }
+}
