@@ -2,6 +2,7 @@
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS ? '/ai-mystery-room/' : '/',
   plugins: [react()],
   server: { port: 5173, proxy: { '/api': 'http://localhost:5000' } }
 });
